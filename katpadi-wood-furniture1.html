@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katpadi Wood Furniture | Home, school and church furniture in Vellore</title>
+<meta name="claude:search" content="A website for a wood furniture maker in Katpadi, Vellore. Visitors see home beds, new house furniture, school benches, conference tables, church tables and custom work, read the warranty, and prepare a WhatsApp enquiry for bulk orders.">
+<meta name="description" content="Home beds, new house furniture and bulk orders for school benches, conference tables and church tables in Katpadi, Vellore. Minimum 10 year warranty.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;700&display=swap">
+<style>
+:root{--bg:#f6f7f9;--ink:#1c2346;--red:#98302b;--gold:#d8a331;--card:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14182b;--ink:#eef0f8;--red:#e8827b;--card:#1f2540;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14182b;--ink:#eef0f8;--red:#e8827b;--card:#1f2540;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Karla,sans-serif}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 .5rem}
+section,header,footer{max-width:60rem;margin:auto;padding:2rem 1.2rem}
+.rug{height:5rem;border-block:6px solid var(--gold);background:repeating-conic-gradient(from 45deg,#98302b 0 25%,#1c2346 0 50%) 0 0/2.5rem 2.5rem}
+.fringe{height:1rem;background:repeating-linear-gradient(90deg,var(--gold) 0 3px,transparent 3px 9px)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.item{background:var(--card);border-top:8px double var(--red);padding:0 1rem 1rem}
+button,.btn{font:700 1rem Karla,sans-serif;padding:.6rem 1.1rem;border:2px solid var(--red);background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"],.btn{background:#98302b;color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+input{font:inherit;padding:.5rem;width:100%;max-width:20rem}
+a.btn{display:inline-block;text-decoration:none}
+#note{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>Strong wooden furniture for homes and bulk orders</h1>
+<p>Home beds, new house furniture, school benches, conference tables and church tables in all types of wood. Best quality at low prices, from Servoor, Katpadi.</p>
+<p><strong>Minimum 10 years warranty</strong></p>
+<a class="btn" href="#order">Get a price</a>
+</header>
+<div class="rug"></div><div class="fringe"></div>
+<section>
+<h2>What we make</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="list"></div>
+</section>
+<section>
+<h2>Our promise</h2>
+<div class="grid">
+<div class="item"><h3>10+ year warranty</h3><p>Every product carries a minimum 10 years warranty.</p></div>
+<div class="item"><h3>Replacement</h3><p>If there is any problem in our work, we will replace the product.</p></div>
+<div class="item"><h3>Made your way</h3><p>Choose your wood, size and design. We build to match what you expect.</p></div>
+</div>
+</section>
+<section id="order">
+<h2>Ask for a price</h2>
+<p><label>Product<br><input id="product" value="School benches"></label></p>
+<p><label>Quantity<br><input id="qty" type="number" min="1" value="1"></label></p>
+<button class="btn" id="send">Send on WhatsApp</button>
+<p id="note" role="status"></p>
+</section>
+<section>
+<h2>Visit us</h2>
+<p>153 Christian Street, Thiruvalam Main Road,<br>Servoor, Katpadi Taluk, Vellore 632106</p>
+</section>
+<footer>© Katpadi Wood Furniture</footer>
+<script>
+const WHATSAPP="919092496189"; // your 10-digit number with country code, digits only, e.g. 91XXXXXXXXXX
+const items=[
+["School benches","School","Sturdy benches and desks for classrooms."],
+["Conference tables","Office","Sized to your meeting room and seating."],
+["Church tables","Church","Tables finished to suit your church."],
+["Church benches","Church","Long seating made to your hall size."],
+["Home beds","Home","Single, double and larger wooden beds, made to your size."],
+["New house furniture","Home","Beds, wardrobes, dining tables and more for your new home."],
+["Custom furniture","Custom","Send a photo or sizes and we will quote."]];
+const list=document.getElementById('list'),filters=document.getElementById('filters');
+function show(type){
+list.innerHTML=items.filter(i=>type==='All'||i[1]===type).map(i=>`<div class="item"><h3>${i[0]}</h3><p>${i[2]}</p><button data-ask="${i[0]}">Ask price</button></div>`).join('');
+for(const b of filters.children)b.setAttribute('aria-pressed',b.textContent===type);
+}
+['All','Home','School','Office','Church','Custom'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(t);filters.append(b)});
+show('All');
+const $=id=>document.getElementById(id);
+document.addEventListener('click',e=>{
+const a=e.target.dataset.ask;
+if(a){$('product').value=a;$('order').scrollIntoView();return}
+if(e.target.id!=='send')return;
+if(!WHATSAPP){$('note').textContent='WhatsApp is not connected yet: the 10-digit number needs to be confirmed.';return}
+window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(`Hello, I need a price for ${$('qty').value} x ${$('product').value}.`),'_blank');
+});
+</script>
+</body>
+</html>
